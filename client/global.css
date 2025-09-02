@@ -1,0 +1,120 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    /* GiftNova Pastel Theme */
+    --background: 220 60% 99%;
+    --foreground: 233 35% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 233 35% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 233 35% 18%;
+
+    /* Lavender primary */
+    --primary: 265 74% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Blush secondary */
+    --secondary: 341 77% 90%;
+    --secondary-foreground: 327 45% 24%;
+
+    --muted: 220 24% 96%;
+    --muted-foreground: 231 16% 46%;
+
+    --accent: 182 56% 90%;
+    --accent-foreground: 189 69% 25%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 18% 90%;
+    --input: 220 18% 90%;
+    --ring: 265 74% 62%;
+
+    --radius: 1rem;
+
+    /* Sidebar tokens (kept for components using them) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 265 74% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 24% 96%;
+    --sidebar-accent-foreground: 233 35% 18%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 265 74% 62%;
+  }
+
+  .dark {
+    --background: 240 33% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 240 25% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 240 25% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 265 83% 74%;
+    --primary-foreground: 240 33% 6%;
+
+    --secondary: 341 55% 20%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 18% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 189 38% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 40%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 18% 18%;
+    --input: 240 18% 18%;
+    --ring: 265 83% 74%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 265 83% 74%;
+    --sidebar-primary-foreground: 240 33% 6%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(1200px 400px at 50% -10%, hsl(var(--secondary)/0.4), transparent 60%),
+      radial-gradient(900px 300px at 10% 10%, hsl(var(--accent)/0.35), transparent 60%),
+      radial-gradient(900px 300px at 90% 20%, hsl(var(--primary)/0.22), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/60 dark:bg-white/10 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-[0_10px_30px_-10px_rgba(10,10,25,0.2)];
+  }
+  .soft-shadow {
+    box-shadow: 0 10px 30px -12px rgba(30, 27, 75, 0.18), 0 6px 16px -8px rgba(30, 27, 75, 0.12);
+  }
+}
